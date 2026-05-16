@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEW WAVE — Diseño Gráfico</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,700;1,300&family=Playfair+Display:ital@1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f0ece0;
+    --acid: #c8f000;
+    --red: #e8001a;
+    --cyan: #00d4ff;
+    --gray: #888;
+    --mid: #1a1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'IBM Plex Mono', monospace;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 2px solid var(--white);
+  }
+
+  .hero-left {
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 2px solid var(--white);
+    position: relative;
+    z-index: 2;
+  }
+
+  .tag-line {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--acid);
+    font-weight: 700;
+    border-left: 3px solid var(--acid);
+    padding-left: 12px;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 12vw, 160px);
+    line-height: 0.88;
+    letter-spacing: -2px;
+    position: relative;
+  }
+
+  .hero-title span.glitch {
+    display: block;
+    position: relative;
+    color: var(--white);
+    animation: glitch 4s infinite;
+  }
+
+  .hero-title span.glitch::before {
+    content: attr(data-text);
+    position: absolute;
+    left: 3px;
+    top: 0;
+    color: var(--red);
+    clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+    animation: glitch-1 4s infinite;
+  }
+
+  .hero-title span.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    left: -3px;
+    top: 0;
+    color: var(--cyan);
+    clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+    animation: glitch-2 4s infinite;
+  }
+
+  @keyframes glitch {
+    0%, 90%, 100% { transform: translate(0); }
+    92% { transform: translate(-2px, 1px); }
+    94% { transform: translate(2px, -1px); }
+    96% { transform: translate(-1px, 2px); }
+  }
+  @keyframes glitch-1 {
+    0%, 90%, 100% { opacity: 0; }
+    92%, 96% { opacity: 1; }
+  }
+  @keyframes glitch-2 {
+    0%, 91%, 100% { opacity: 0; }
+    93%, 97% { opacity: 1; }
+  }
+
+  .hero-year {
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 2px;
+  }
+
+  .hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 40px;
+    overflow: hidden;
+  }
+
+  /* Geometric composition */
+  .geo-composition {
+    position: relative;
+    width: 320px;
+    height: 420px;
+  }
+
+  .geo-rect {
+    position: absolute;
+    border: 2px solid var(--white);
+  }
+
+  .geo-rect.r1 { width: 200px; height: 260px; top: 40px; left: 20px; }
+  .geo-rect.r2 { width: 140px; height: 180px; top: 80px; left: 120px; background: var(--red); border-color: var(--red); }
+  .geo-rect.r3 { width: 80px; height: 80px; bottom: 40px; left: 60px; background: var(--acid); border-color: var(--acid); }
+  .geo-rect.r4 { width: 2px; height: 380px; top: 20px; right: 60px; background: var(--cyan); border: none; }
+  .geo-rect.r5 { width: 180px; height: 2px; top: 200px; left: 0; background: var(--white); border: none; }
+
+  .geo-text {
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 6px;
+    color: var(--white);
+    transform: rotate(-90deg);
+    right: 20px;
+    top: 50%;
+    transform-origin: right center;
+    transform: translateX(50%) rotate(-90deg);
+    white-space: nowrap;
+    opacity: 0.5;
+  }
+
+  .hero-desc {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--gray);
+    max-width: 380px;
+    border-top: 1px solid #333;
+    padding-top: 20px;
+  }
+
+  /* ─── SCROLL INDICATOR ─── */
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 40px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: pulse 2s infinite;
+  }
+  .scroll-hint::after { content: '▼'; color: var(--acid); }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: 80px 60px;
+    border-bottom: 2px solid #1e1e1e;
+    position: relative;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 60px;
+  }
+
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: #222;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    letter-spacing: 2px;
+    line-height: 1;
+    border-bottom: 3px solid var(--acid);
+    padding-bottom: 6px;
+  }
+
+  /* ─── WHAT IS ─── */
+  #what {
+    background: var(--black);
+  }
+
+  .what-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .what-body p {
+    font-size: 14px;
+    line-height: 2;
+    color: #ccc;
+    margin-bottom: 20px;
+  }
+
+  .what-body p strong {
+    color: var(--acid);
+    font-weight: 700;
+  }
+
+  .principles-box {
+    border: 1px solid #333;
+    padding: 32px;
+    position: relative;
+  }
+
+  .principles-box::before {
+    content: 'PRINCIPIOS';
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    background: var(--black);
+    padding: 0 10px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--acid);
+  }
+
+  .principle-item {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid #1e1e1e;
+    align-items: flex-start;
+  }
+  .principle-item:last-child { border-bottom: none; }
+
+  .p-mark {
+    color: var(--red);
+    font-size: 18px;
+    line-height: 1.4;
+    flex-shrink: 0;
+  }
+
+  .p-text {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #aaa;
+  }
+
+  .p-text strong { color: var(--white); display: block; margin-bottom: 4px; font-size: 13px; }
+
+  /* ─── CONTEXT ─── */
+  #context { background: #0d0d0d; }
+
+  .context-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    padding-left: 60px;
+  }
+
+  .context-timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--acid), var(--red), transparent);
+  }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 30px;
+    padding: 24px 0;
+    border-bottom: 1px solid #1a1a1a;
+    position: relative;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -48px;
+    top: 30px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--acid);
+    border: 2px solid var(--black);
+  }
+
+  .tl-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--red);
+    line-height: 1.1;
+  }
+
+  .tl-content h4 {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .tl-content p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #888;
+  }
+
+  /* ─── PRECURSORS ─── */
+  #precursors { background: var(--black); }
+
+  .precursor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+  }
+
+  .precursor-card {
+    background: var(--mid);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .precursor-card:hover {
+    background: #222;
+  }
+
+  .precursor-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--acid);
+  }
+
+  .precursor-card.red::before { background: var(--red); }
+  .precursor-card.cyan::before { background: var(--cyan); }
+
+  .pc-era {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .pc-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+
+  .pc-desc {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #999;
+  }
+
+  .pc-tag {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid #333;
+    color: var(--gray);
+  }
+
+  /* ─── MASTERS ─── */
+  #masters { background: #080808; }
+
+  .masters-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .master-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    background: var(--mid);
+    overflow: hidden;
+    transition: all 0.2s;
+  }
+
+  .master-row:hover .master-num { background: var(--red); }
+
+  .master-num {
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: #333;
+    transition: background 0.2s;
+    padding: 32px;
+  }
+
+  .master-info {
+    padding: 28px;
+    border-left: 1px solid #1a1a1a;
+  }
+
+  .master-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .master-role {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--acid);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .master-desc {
+    font-size: 11px;
+    line-height: 1.7;
+    color: #888;
+  }
+
+  /* ─── CHARACTERISTICS ─── */
+  #characteristics {
+    background: var(--black);
+  }
+
+  .chars-masonry {
+    columns: 3;
+    gap: 20px;
+  }
+
+  .char-block {
+    break-inside: avoid;
+    margin-bottom: 20px;
+    border: 1px solid #1e1e1e;
+    padding: 28px;
+    position: relative;
+    background: #0d0d0d;
+  }
+
+  .char-block.highlight {
+    background: var(--red);
+    border-color: var(--red);
+  }
+
+  .char-block.highlight .char-body { color: var(--white); }
+  .char-block.highlight .char-title { color: var(--white); }
+
+  .char-block.acid {
+    background: var(--acid);
+    border-color: var(--acid);
+  }
+  .char-block.acid .char-body { color: #111; }
+  .char-block.acid .char-title { color: #111; }
+
+  .char-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .char-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+
+  .char-body {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #999;
+  }
+
+  /* ─── TYPOGRAPHY SECTION ─── */
+  #typography { background: #090909; }
+
+  .type-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .type-demo {
+    border: 1px solid #1e1e1e;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .type-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .type-ex-1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    line-height: 0.9;
+    letter-spacing: 8px;
+    color: var(--white);
+  }
+
+  .type-ex-2 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    line-height: 2;
+    color: var(--acid);
+    letter-spacing: -0.5px;
+  }
+
+  .type-ex-3 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 42px;
+    color: var(--white);
+    position: relative;
+  }
+
+  .type-ex-3::after {
+    content: 'WAVE';
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    color: var(--red);
+    z-index: -1;
+  }
+
+  .type-ex-4 {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #666;
+    word-spacing: 20px;
+  }
+
+  .type-rule {
+    font-size: 11px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #222;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ─── COLOR PALETTE ─── */
+  #colors { background: var(--black); }
+
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+
+  .swatch {
+    aspect-ratio: 1;
+    position: relative;
+    transition: transform 0.2s;
+  }
+
+  .swatch:hover { transform: scale(1.08); }
+
+  .swatch-label {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    mix-blend-mode: difference;
+    color: white;
+  }
+
+  .color-rules {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+  }
+
+  .color-rule {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #888;
+    border-left: 3px solid #222;
+    padding-left: 16px;
+  }
+
+  .color-rule strong { color: var(--white); display: block; margin-bottom: 6px; }
+
+  /* ─── LEGACY ─── */
+  #legacy { background: #0a0a0a; }
+
+  .legacy-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .legacy-col {
+    background: var(--mid);
+    padding: 48px;
+  }
+
+  .legacy-col h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--acid);
+    padding-bottom: 10px;
+  }
+
+  .legacy-col h3.red { border-color: var(--red); }
+
+  .legacy-col ul {
+    list-style: none;
+  }
+
+  .legacy-col ul li {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #aaa;
+    padding: 10px 0;
+    border-bottom: 1px solid #222;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .legacy-col ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--acid);
+  }
+
+  .legacy-col.dark { background: #060606; }
+  .legacy-col.dark ul li::before { color: var(--red); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid var(--white);
+  }
+
+  footer p {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+
+  .footer-mark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: var(--white);
+  }
+
+  /* ─── HORIZONTAL MARQUEE ─── */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid #1e1e1e;
+    border-bottom: 1px solid #1e1e1e;
+    padding: 12px 0;
+    background: var(--red);
+    margin: -2px 0;
+  }
+
+  .marquee-track {
+    display: flex;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+    gap: 0;
+  }
+
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 6px;
+    color: var(--white);
+    padding: 0 40px;
+    flex-shrink: 0;
+  }
+
+  .marquee-item::after { content: ' · '; color: rgba(255,255,255,0.3); }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── QUOTE ─── */
+  .pull-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(24px, 4vw, 42px);
+    line-height: 1.3;
+    color: var(--white);
+    border-left: 6px solid var(--acid);
+    padding: 20px 40px;
+    margin: 40px 0;
+    position: relative;
+  }
+
+  .pull-quote::before {
+    content: '"';
+    font-size: 120px;
+    color: #1a1a1a;
+    position: absolute;
+    top: -20px;
+    left: 10px;
+    line-height: 1;
+    font-style: normal;
+  }
+
+  .quote-attr {
+    display: block;
+    margin-top: 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--acid);
+    text-transform: uppercase;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #1e1e1e;
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 4px;
+    color: var(--white);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--acid); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .what-grid, .masters-list, .type-showcase, .legacy-split, .color-rules { grid-template-columns: 1fr; }
+    .chars-masonry { columns: 1; }
+    .palette-grid { grid-template-columns: repeat(4, 1fr); }
+    section { padding: 60px 30px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">NW/DG</div>
+  <ul class="nav-links">
+    <li><a href="#what">Qué es</a></li>
+    <li><a href="#context">Contexto</a></li>
+    <li><a href="#precursors">Precursores</a></li>
+    <li><a href="#masters">Maestros</a></li>
+    <li><a href="#characteristics">Características</a></li>
+    <li><a href="#legacy">Legado</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="padding:0; border-bottom: 2px solid var(--white);">
+  <div class="hero-left">
+    <div>
+      <p class="tag-line">Movimiento · 1970 – 1990 · Diseño Gráfico</p>
+    </div>
+    <div class="hero-title">
+      <span class="glitch" data-text="NEW">NEW</span>
+      <span class="glitch" data-text="WAVE">WAVE</span>
+    </div>
+    <div>
+      <p class="hero-desc">
+        La rebelión tipográfica y visual que rompió con el racionalismo suizo 
+        para dar paso al caos controlado, la experimentación radical y el 
+        lenguaje visual que definiría la cultura gráfica postmoderna.
+      </p>
+      <div class="scroll-hint" style="margin-top:24px;">DESPLÁZATE</div>
+    </div>
+    <p class="hero-year">CA. 1970 – 1990 · BASILEA / NUEVA YORK / AMSTERDAM</p>
+  </div>
+  <div class="hero-right">
+    <div class="geo-composition">
+      <div class="geo-rect r1"></div>
+      <div class="geo-rect r2"></div>
+      <div class="geo-rect r3"></div>
+      <div class="geo-rect r4"></div>
+      <div class="geo-rect r5"></div>
+      <span class="geo-text">TYPOGRAPHIC REVOLUTION 1970–1990</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Wolfgang Weingart</span>
+    <span class="marquee-item">April Greiman</span>
+    <span class="marquee-item">Dan Friedman</span>
+    <span class="marquee-item">Neville Brody</span>
+    <span class="marquee-item">Katherine McCoy</span>
+    <span class="marquee-item">Edward Fella</span>
+    <span class="marquee-item">Rudy VanderLans</span>
+    <span class="marquee-item">Zuzana Licko</span>
+    <span class="marquee-item">David Carson</span>
+    <span class="marquee-item">Wolfgang Weingart</span>
+    <span class="marquee-item">April Greiman</span>
+    <span class="marquee-item">Dan Friedman</span>
+    <span class="marquee-item">Neville Brody</span>
+    <span class="marquee-item">Katherine McCoy</span>
+    <span class="marquee-item">Edward Fella</span>
+    <span class="marquee-item">Rudy VanderLans</span>
+    <span class="marquee-item">Zuzana Licko</span>
+    <span class="marquee-item">David Carson</span>
+  </div>
+</div>
+
+<!-- QUÉ ES -->
+<section id="what">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">¿QUÉ ES EL NEW WAVE?</h2>
+  </div>
+  <div class="what-grid">
+    <div class="what-body">
+      <p>El <strong>New Wave</strong> (también conocido como Swiss Punk Typography o Neue Welle) fue un movimiento de diseño gráfico que emergió en <strong>Basilea, Suiza</strong>, a finales de los años 60 y principios de los 70, encabezado por Wolfgang Weingart.</p>
+      <p>Surgió como una reacción directa y consciente contra la <strong>Escuela Internacional Suiza</strong> (Estilo Internacional), el paradigma dominante del diseño moderno que predicaba la claridad, la objetividad, la grilla matemática y la Helvetica como fuente universal.</p>
+      <p>El New Wave no rechazaba el conocimiento técnico: lo subvertía. Sus practicantes eran diseñadores altamente formados que <strong>elegían conscientemente romper las reglas</strong> para encontrar un lenguaje visual más expresivo, personal y culturalmente cargado.</p>
+      <p>El movimiento coincidió con la llegada del punk, la filosofía postmoderna, la cultura subcultural y, más tarde, con la <strong>revolución del Macintosh</strong>, que puso herramientas de composición digital en manos de los diseñadores por primera vez.</p>
+      <div class="pull-quote">
+        ¿Por qué tiene que ser la tipografía legible? No lo tienen que ser las pinturas.
+        <span class="quote-attr">— Wolfgang Weingart</span>
+      </div>
+    </div>
+    <div class="principles-box">
+      <div class="principle-item">
+        <span class="p-mark">×</span>
+        <div class="p-text">
+          <strong>Anti-racionalismo</strong>
+          Rechazo a la idea de que el diseño debe ser neutral, objetivo y funcional por encima de todo.
+        </div>
+      </div>
+      <div class="principle-item">
+        <span class="p-mark">×</span>
+        <div class="p-text">
+          <strong>Expresividad tipográfica</strong>
+          La tipografía como imagen, textura y voz propia — no solo como vehículo de información.
+        </div>
+      </div>
+      <div class="principle-item">
+        <span class="p-mark">×</span>
+        <div class="p-text">
+          <strong>Ruptura de la grilla</strong>
+          La estructura existe para ser violada, tensionada, ignorada cuando sea necesario.
+        </div>
+      </div>
+      <div class="principle-item">
+        <span class="p-mark">×</span>
+        <div class="p-text">
+          <strong>Layering y complejidad visual</strong>
+          Capas de información, texturas, elementos superpuestos — el diseño como densidad.
+        </div>
+      </div>
+      <div class="principle-item">
+        <span class="p-mark">×</span>
+        <div class="p-text">
+          <strong>Proceso visible</strong>
+          El acto de diseñar se hace evidente: las marcas de proceso son parte del resultado.
+        </div>
+      </div>
+      <div class="principle-item">
+        <span class="p-mark">×</span>
+        <div class="p-text">
+          <strong>Postmodernismo aplicado</strong>
+          Citas, ironía, apropiación, mezcla histórica — ningún estilo es sagrado.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTEXTO HISTÓRICO -->
+<section id="context" style="background:#0d0d0d;">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">CONTEXTO HISTÓRICO</h2>
+  </div>
+  <div class="context-timeline">
+    <div class="tl-item">
+      <div class="tl-year">1950s</div>
+      <div class="tl-content">
+        <h4>Apogeo del Estilo Internacional Suizo</h4>
+        <p>Armin Hofmann, Josef Müller-Brockmann y Max Bill consolidan el racionalismo gráfico. La Helvetica (1957) se convierte en el símbolo de la neutralidad universal. La grilla modular y la sans-serif dominan el diseño corporativo occidental.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1968</div>
+      <div class="tl-content">
+        <h4>Revuelta cultural global</h4>
+        <p>Mayo del 68 en París, el movimiento hippie, el anti-establishmentarismo. El diseño gráfico de protesta —cartelismo, underground press— cuestiona la neutralidad del diseño corporativo. La pregunta cultural es: ¿puede el diseño ser neutral?</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1968–72</div>
+      <div class="tl-content">
+        <h4>Weingart en Basilea</h4>
+        <p>Wolfgang Weingart, autodidacta en tipografía, comienza a enseñar en la Allgemeine Gewerbeschule de Basilea. Sin formación académica formal, experimenta con el fotocomponedor y la cámara de reproducción, produciendo trabajo que escandaliza a sus colegas.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1976–77</div>
+      <div class="tl-content">
+        <h4>El Punk y sus gráficas</h4>
+        <p>Jamie Reid diseña la portada de "Never Mind the Bollocks" de los Sex Pistols. El cut-and-paste, el xerox, la tipografía recortada de periódicos entran al vocabulario visual. El diseño "sin talento" es un gesto político, no una limitación.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1983–84</div>
+      <div class="tl-content">
+        <h4>La Macintosh Revolution</h4>
+        <p>Apple lanza el Macintosh en 1984. Zuzana Licko funda Emigre con Rudy VanderLans y diseña tipografías para baja resolución. La pantalla de 72 ppi obliga a repensar la forma tipográfica desde cero. El pixel como unidad estética.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1984</div>
+      <div class="tl-content">
+        <h4>Nace Emigre Magazine</h4>
+        <p>La revista Emigre se convierte en el laboratorio editorial y crítico del New Wave digital. Publica teoría, diseño experimental y nuevas tipografías. Es el puente entre el movimiento y la siguiente generación de diseñadores.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1988–92</div>
+      <div class="tl-content">
+        <h4>Cranbrook y la deconstrucción</h4>
+        <p>La Academia de Arte de Cranbrook, bajo Katherine McCoy, desarrolla el diseño deconstruccionista. Influida por Derrida y la teoría literaria francesa, los diseñadores tratan los mensajes como textos a ser cuestionados.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1990s</div>
+      <div class="tl-content">
+        <h4>Grunge Typography y mainstream</h4>
+        <p>David Carson lleva el lenguaje New Wave a las revistas masivas (Beach Culture, Ray Gun). La textura, la ilegibilidad y la ruptura tipográfica se convierten en el lenguaje visual de la generación X y la cultura alternativa de los 90.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECURSORES -->
+<section id="precursors">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">MOVIMIENTOS PRECURSORES</h2>
+  </div>
+  <div class="precursor-grid">
+    <div class="precursor-card">
+      <p class="pc-era">1910s – 1930s</p>
+      <h3 class="pc-name">DADAÍSMO</h3>
+      <p class="pc-desc">El Dadaísmo fue el precursor más radical. Tristan Tzara, Kurt Schwitters y Raoul Hausmann usaron la tipografía como acto anárquico: palabras mezcladas, tamaños incongruentes, texto que corría en todas direcciones. El "Merzbau" de Schwitters fue el primer collage tipográfico conceptual. El Dadá estableció que el diseño puede ser caos intencional.</p>
+      <span class="pc-tag">Collage · Azar · Anti-sentido</span>
+    </div>
+    <div class="precursor-card red">
+      <p class="pc-era">1919 – 1933</p>
+      <h3 class="pc-name">BAUHAUS</h3>
+      <p class="pc-desc">Aunque la Bauhaus predicó el funcionalismo, sembró la semilla del New Wave al democratizar el acceso a materiales y experimentar con la síntesis arte-diseño. Herbert Bayer y László Moholy-Nagy exploraron tipografías geométricas y layouts asimétricos. El "New Typography" de Jan Tschichold (1928) formalizó el uso dinámico de la diagonalidad y el contraste tipográfico.</p>
+      <span class="pc-tag">Funcionalismo · Geometría · Asimetría</span>
+    </div>
+    <div class="precursor-card cyan">
+      <p class="pc-era">1920s</p>
+      <h3 class="pc-name">CONSTRUCTIVISMO RUSO</h3>
+      <p class="pc-desc">Rodchenko, El Lissitzky y los constructivistas soviéticos usaron el contraste radical rojo/negro, la diagonal como vector de energía y la tipografía como estructura visual activa. El Proun de Lissitzky —proyectos para afirmar lo nuevo— fue un vocabulario gráfico que el New Wave resucitaría décadas después con conciencia histórica.</p>
+      <span class="pc-tag">Rojo/Negro · Diagonal · Propaganda positiva</span>
+    </div>
+    <div class="precursor-card">
+      <p class="pc-era">1950s – 1970s</p>
+      <h3 class="pc-name">ESTILO INTERNACIONAL SUIZO</h3>
+      <p class="pc-desc">El punto de partida —y el blanco del ataque. La escuela de Zurich y Basilea, con Müller-Brockmann, Hofmann y Ruder, creó el sistema modular de grilla, la tipografía sans-serif y la claridad como dogma. Sin haber interiorizado sus reglas completamente, el New Wave no podría haberlas subvertido con tanta precisión. El conocimiento de lo que se rompe es condición del rompimiento.</p>
+      <span class="pc-tag">Grilla · Helvetica · Claridad · Objetividad</span>
+    </div>
+    <div class="precursor-card red">
+      <p class="pc-era">1960s</p>
+      <h3 class="pc-name">PSICODELIA Y UNDERGROUND</h3>
+      <p class="pc-era" style="margin-top:8px">PRESS</p>
+      <p class="pc-desc">Los carteles de Wes Wilson y Victor Moscoso para los conciertos de San Francisco revivieron el Art Nouveau con ácido: letras que se curvaban, colores vibrantes, composiciones que hacían vibrar los ojos. El underground press del movimiento hippie democratizó el diseño de bajo costo y alta expresividad. El margen se convirtió en el lugar más interesante del diseño.</p>
+      <span class="pc-tag">Color vibrante · Letras orgánicas · Contracultura</span>
+    </div>
+    <div class="precursor-card">
+      <p class="pc-era">1976 – 1979</p>
+      <h3 class="pc-name">DISEÑO PUNK</h3>
+      <p class="pc-desc">Jamie Reid para los Sex Pistols, el fanzine como medio, el xerox como herramienta, el cut-and-paste como técnica. El diseño punk declaró que el "no saber" es una postura válida. La crudeza era el mensaje. Esta actitud permearía profundamente en Neville Brody, en las primeras tapas de i-D Magazine y en toda la cultura gráfica británica de los 80.</p>
+      <span class="pc-tag">DIY · Xerox · Ransom note · Anti-profesional</span>
+    </div>
+    <div class="precursor-card cyan">
+      <p class="pc-era">1960s – 1980s</p>
+      <h3 class="pc-name">POSTMODERNISMO TEÓRICO</h3>
+      <p class="pc-desc">Derrida, Barthes, Lyotard y la teoría de la deconstrucción proveyeron el fundamento intelectual. Si no existe un "significado original" en un texto, el diseñador tiene autoridad para subvertir, citar, ironizar y mezclar. El diseño postmoderno es un diseño consciente de su propia historia, que juega con los códigos visuales del pasado sin nostalgia ingenue.</p>
+      <span class="pc-tag">Deconstrucción · Ironía · Cita histórica</span>
+    </div>
+  </div>
+</section>
+
+<!-- MAESTROS -->
+<section id="masters" style="background:#080808;">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">LOS MAESTROS DEL MOVIMIENTO</h2>
+  </div>
+  <div class="masters-list">
+    <div class="master-row">
+      <div class="master-num">01</div>
+      <div class="master-info">
+        <h3 class="master-name">Wolfgang Weingart</h3>
+        <p class="master-role">Basilea, Suiza · El Padre del New Wave</p>
+        <p class="master-desc">Autodidacta que enseñó en Basilea desde 1968. Experimentó con el fotocomponedor para crear tipografía superpuesta, fragmentada, invertida. Sus carteles para el Museo de Artes Aplicadas de Basilea son los manifiestos visuales del movimiento. Formó a toda una generación de diseñadores estadounidenses que llevaron el New Wave a América, entre ellos April Greiman y Dan Friedman.</p>
+      </div>
+    </div>
+    <div class="master-row">
+      <div class="master-num">02</div>
+      <div class="master-info">
+        <h3 class="master-name">April Greiman</h3>
+        <p class="master-role">Nueva York / Los Ángeles · Pioneer Digital</p>
+        <p class="master-desc">Estudió con Weingart y Hofmann en Basilea y llevó el New Wave a los EE.UU. Fue una de las primeras en incorporar el Macintosh como herramienta de diseño, en 1984. Su obra maestra: la portada desplegable de Design Quarterly "Does it Make Sense?" (1986), una imagen digital de su cuerpo desnudo en píxeles que cuestionó la naturaleza del medio digital.</p>
+      </div>
+    </div>
+    <div class="master-row">
+      <div class="master-num">03</div>
+      <div class="master-info">
+        <h3 class="master-name">Neville Brody</h3>
+        <p class="master-role">Londres · El Alquimista Editorial</p>
+        <p class="master-desc">Director de arte de The Face (1981–1986), transformó la revista de cultura pop en un laboratorio tipográfico. Diseñó tipografías experimentales para cada número, convirtiendo la página de contenidos en una obra de arte. Co-fundó FontShop y FUSE, la revista de tipografía experimental más influyente de los 80–90. Su trabajo definió la identidad visual de la cultura alternativa británica.</p>
+      </div>
+    </div>
+    <div class="master-row">
+      <div class="master-num">04</div>
+      <div class="master-info">
+        <h3 class="master-name">Zuzana Licko & Rudy VanderLans</h3>
+        <p class="master-role">Berkeley · Emigre Magazine & Fonts</p>
+        <p class="master-desc">Fundaron Emigre en 1984, la publicación más influyente del diseño posmoderno. Licko diseñó tipografías adaptadas a la baja resolución del primer Mac —Matrix, Modula, Oblong— convirtiendo la limitación técnica en estética. VanderLans editó la revista como un espacio de crítica, teoría y experimentación gráfica. Juntos documentaron y catalizaron el movimiento.</p>
+      </div>
+    </div>
+    <div class="master-row">
+      <div class="master-num">05</div>
+      <div class="master-info">
+        <h3 class="master-name">Katherine McCoy</h3>
+        <p class="master-role">Cranbrook Academy · La Teórica</p>
+        <p class="master-desc">Codirectora del departamento de diseño de Cranbrook (1971–1995) junto a su marido Michael McCoy. Bajo su guía, Cranbrook se convirtió en el centro intelectual del diseño postmoderno estadounidense. Influida por la semiótica y la deconstrucción, sus estudiantes —entre ellos Ed Fella, Laurie Haycock— produjeron trabajo que llevó el New Wave hacia el lenguaje académico y crítico.</p>
+      </div>
+    </div>
+    <div class="master-row">
+      <div class="master-num">06</div>
+      <div class="master-info">
+        <h3 class="master-name">David Carson</h3>
+        <p class="master-role">San Diego · El Grunge Typographer</p>
+        <p class="master-desc">Sin formación formal en diseño, llevó el New Wave a su extremo más radical como director de arte de Beach Culture y Ray Gun. Ponía entrevistas enteras en Dingbats, cortaba fotos con texto, variaba el interlineado dentro de una misma oración. Su frase celebre: "No confundas legibilidad con comunicación." Su libro "End of Print" (1995) es el manifiesto de la tipografía de los 90.</p>
+      </div>
+    </div>
+    <div class="master-row">
+      <div class="master-num">07</div>
+      <div class="master-info">
+        <h3 class="master-name">Dan Friedman</h3>
+        <p class="master-role">Nueva York · El Humanista Radical</p>
+        <p class="master-desc">Formado en Ulm y Basilea, Friedman introdujo el New Wave en las universidades americanas (Yale, SUNY Purchase). Autor de "Radical Modernism" (1994), argumentó que el diseño puede ser simultáneamente riguroso y subversivo, funcional y poético. Su trabajo para Citi Corp y su arte personal demostraron que el movimiento tenía aplicaciones tanto en el mundo corporativo como en la galería.</p>
+      </div>
+    </div>
+    <div class="master-row">
+      <div class="master-num">08</div>
+      <div class="master-info">
+        <h3 class="master-name">Edward Fella</h3>
+        <p class="master-role">Detroit / Pasadena · El Poeta Visual</p>
+        <p class="master-desc">Diseñador comercial durante 30 años antes de estudiar en Cranbrook. Sus flyers y carteles —hechos con letraset, fotocopiadora y dibujo a mano— son los más cercanos al folk design dentro del New Wave. Dibuja a mano letras que imitan tipos de imprenta con errores intencionales. Profesor en CalArts, enseñó a una generación que el diseño hecho a mano puede ser tan sofisticado como el digital.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARACTERÍSTICAS VISUALES -->
+<section id="characteristics">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">CARACTERÍSTICAS VISUALES</h2>
+  </div>
+  <div class="chars-masonry">
+    <div class="char-block highlight">
+      <span class="char-icon">T</span>
+      <h3 class="char-title">TIPOGRAFÍA EXPRESIVA</h3>
+      <p class="char-body">El texto no solo transmite información: es imagen, textura, ritmo y emoción. Variación extrema de tamaños dentro de un mismo párrafo. Interletraje negativo o exagerado. Letras que se superponen, se cortan, se rotan.</p>
+    </div>
+    <div class="char-block">
+      <span class="char-icon">⊞</span>
+      <h3 class="char-title">RUPTURA DE LA GRILLA</h3>
+      <p class="char-body">La grilla modular —dogma del Estilo Suizo— es deformada, ignorada o usada irónicamente. Los elementos se ubican en diagonal, fuera de márgenes, superpuestos. El blanco no es descanso: es tensión activa.</p>
+    </div>
+    <div class="char-block acid">
+      <span class="char-icon">◈</span>
+      <h3 class="char-title">CAPAS Y LAYERING</h3>
+      <p class="char-body">Múltiples planos de información visual coexisten. Texto sobre imagen sobre textura sobre geometría. La profundidad se crea por superposición, transparencia y cambios de opacidad.</p>
+    </div>
+    <div class="char-block">
+      <span class="char-icon">↯</span>
+      <h3 class="char-title">GEOMETRÍA ACTIVA</h3>
+      <p class="char-body">Líneas, rectángulos, círculos y formas abstractas no son decoración: son elementos compositivos con el mismo peso que el texto o la imagen. Herencia directa del Constructivismo Ruso y la Bauhaus.</p>
+    </div>
+    <div class="char-block">
+      <span class="char-icon">◐</span>
+      <h3 class="char-title">CONTRASTE EXTREMO</h3>
+      <p class="char-body">Negro profundo contra blanco puro. Un elemento enorme contra uno microscópico. Una fuente serif histórica contra una sans-serif industrial. El contraste no es refinamiento: es choque intencional que genera lectura.</p>
+    </div>
+    <div class="char-block highlight">
+      <span class="char-icon">⌶</span>
+      <h3 class="char-title">MEZCLA TIPOGRÁFICA</h3>
+      <p class="char-body">Combinar fuentes históricamente incompatibles en un mismo diseño. Una Bodoni del siglo XVIII junto a una Futura del XX y una bitmap de los 80. El pastiche tipográfico es consciente y cargado de ironía.</p>
+    </div>
+    <div class="char-block">
+      <span class="char-icon">✕</span>
+      <h3 class="char-title">PROCESO VISIBLE</h3>
+      <p class="char-body">Las marcas de producción —líneas de corte, marcas de registro, rasgados, zonas de pegamento— se incorporan al diseño final. El proceso de hacer no se oculta: se celebra como parte del contenido.</p>
+    </div>
+    <div class="char-block acid">
+      <span class="char-icon">▥</span>
+      <h3 class="char-title">TEXTURA Y RUIDO</h3>
+      <p class="char-body">Grain fotográfico, texturas de fotocopia, patrones de trama. El New Wave recupera la materialidad del proceso analógico como cualidad estética, especialmente en su fase digital donde la textura se genera artificialmente.</p>
+    </div>
+    <div class="char-block">
+      <span class="char-icon">↺</span>
+      <h3 class="char-title">CITA E IRONÍA</h3>
+      <p class="char-body">Apropiación de imágenes de la historia del arte, publicidad vintage, estéticas de otras culturas. La cita no es plagio: es diálogo. El diseñador habla desde la conciencia de toda la historia visual que le precede.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIPOGRAFÍA DEEP DIVE -->
+<section id="typography" style="background:#090909;">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">TIPOGRAFÍA: EL ALMA DEL MOVIMIENTO</h2>
+  </div>
+  <div class="type-showcase">
+    <div class="type-demo">
+      <span class="type-label">Titulación condensada · Impacto máximo</span>
+      <div class="type-ex-1">NEUE<br>WELLE<br>TYPE</div>
+      <p class="type-rule">Las fuentes de display condensadas permiten amontonar texto con presencia monumental. Peso tipográfico como afirmación, no como grito.</p>
+    </div>
+    <div class="type-demo" style="background:#0d0d0d;">
+      <span class="type-label">Bitmap & Monoespaciado · Estética digital</span>
+      <div class="type-ex-2">ERROR_404<br>TYPE.REVOLUTION<br>GRID=BROKEN<br>LAYER_01: ACTIVE<br>FONT.STACK.OVERRIDE</div>
+      <p class="type-rule">Licko diseñó para la limitación del pixel. El monoespaciado evoca la máquina de escribir y la terminal: honestidad sobre el medio.</p>
+    </div>
+    <div class="type-demo">
+      <span class="type-label">Serif histórico · Cita irónica</span>
+      <div class="type-ex-3">New<br>Wave</div>
+      <p class="type-rule">Usar un serif clásico —Garamond, Bodoni, Didot— en contextos no clásicos es un gesto postmoderno: el pasado citado con distancia crítica.</p>
+    </div>
+    <div class="type-demo" style="background:#0d0d0d; border-color:#111;">
+      <span class="type-label">Tracking extremo · Tipografía como textura</span>
+      <div class="type-ex-4" style="font-size:18px; letter-spacing:20px; line-height:2; color: var(--white);">
+        N E W<br>W A V E<br>G R A P H I C S
+      </div>
+      <p class="type-rule">El interletraje exagerado transforma las palabras en patrones rítmicos. El significado se vuelve secundario a la cadencia visual.</p>
+    </div>
+  </div>
+
+  <div style="margin-top: 60px; border: 1px solid #1e1e1e; padding: 40px;">
+    <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 2px; margin-bottom: 24px; color: var(--acid);">TIPOGRAFÍAS ICÓNICAS DEL MOVIMIENTO</h3>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+      <div>
+        <p style="font-size: 10px; color: var(--gray); letter-spacing: 3px; margin-bottom: 8px;">EMIGRE / 1984</p>
+        <p style="font-size: 13px; line-height: 1.7; color: #ccc;">Las fuentes de Zuzana Licko —<strong style="color:var(--white)">Matrix, Modula, Oblong, Totally Gothic</strong>— nacieron de la restricción del pixel de 72ppi y se convirtieron en el vocabulario visual de la era digital temprana.</p>
+      </div>
+      <div>
+        <p style="font-size: 10px; color: var(--gray); letter-spacing: 3px; margin-bottom: 8px;">FONTSHOP / 1988</p>
+        <p style="font-size: 13px; line-height: 1.7; color: #ccc;">Brody diseñó <strong style="color:var(--white)">FF Blur, FF Neville, FF Typeface Six</strong> — fuentes que llevaban la huella visible del proceso. Borrosas, fragmentadas, incompletas. Publicadas por FontShop, la distribuidora que co-fundó.</p>
+      </div>
+      <div>
+        <p style="font-size: 10px; color: var(--gray); letter-spacing: 3px; margin-bottom: 8px;">FUSE / 1991–2000</p>
+        <p style="font-size: 13px; line-height: 1.7; color: #ccc;"><strong style="color:var(--white)">FUSE</strong> fue la revista de tipografía experimental de Brody y Jon Wozencroft. Cada número era un tema y cuatro pósters con cuatro tipografías experimentales diseñadas por un diseñador diferente. La tipografía como arte conceptual.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PALETA DE COLOR -->
+<section id="colors">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2 class="section-title">EL LENGUAJE DEL COLOR</h2>
+  </div>
+  <div class="palette-grid">
+    <div class="swatch" style="background:#0a0a0a; border: 1px solid #333;"><span class="swatch-label">Negro</span></div>
+    <div class="swatch" style="background:#e8001a;"><span class="swatch-label">Rojo</span></div>
+    <div class="swatch" style="background:#f0ece0;"><span class="swatch-label" style="color:#111">Crema</span></div>
+    <div class="swatch" style="background:#c8f000;"><span class="swatch-label" style="color:#111">Ácido</span></div>
+    <div class="swatch" style="background:#00d4ff;"><span class="swatch-label" style="color:#111">Cyan</span></div>
+    <div class="swatch" style="background:#ff6600;"><span class="swatch-label">Naranja</span></div>
+    <div class="swatch" style="background:#ffffff; border: 1px solid #333;"><span class="swatch-label" style="color:#111">Blanco</span></div>
+  </div>
+  <div class="color-rules">
+    <div class="color-rule">
+      <strong>Negro absoluto como base</strong>
+      A diferencia del Estilo Internacional que prefería el gris, el New Wave usa el negro puro como campo de energía máxima. El contraste es total, no modulado.
+    </div>
+    <div class="color-rule">
+      <strong>Rojo como acento político</strong>
+      Heredado del Constructivismo Ruso, el rojo tiene en el New Wave una carga semiótica doble: urgencia comunicativa y referencia histórica. No es decorativo: es discursivo.
+    </div>
+    <div class="color-rule">
+      <strong>Colores ácidos</strong>
+      El amarillo fluorescente, el verde lima, el naranja eléctrico entran al vocabulario del New Wave tardío. Evocación del punk, la señalética industrial y la cultura rave naciente de los 80.
+    </div>
+  </div>
+</section>
+
+<!-- LEGADO -->
+<section id="legacy" style="background:#0a0a0a;">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <h2 class="section-title">LEGADO E INFLUENCIA</h2>
+  </div>
+  <div class="legacy-split">
+    <div class="legacy-col">
+      <h3>LO QUE TRANSFORMÓ</h3>
+      <ul>
+        <li>Rompió el monopolio del Estilo Internacional como único paradigma válido para el diseño serio</li>
+        <li>Legitimó la expresión personal y la autoría del diseñador como valores centrales</li>
+        <li>Estableció la tipografía experimental como disciplina artística autónoma</li>
+        <li>Creó el modelo de diseñador-editor-teórico (Emigre, Fuse, Octavo)</li>
+        <li>Integró la tecnología digital como herramienta creativa desde sus primeras etapas</li>
+        <li>Dio fundamento intelectual al diseño a través de la teoría crítica y la semiótica</li>
+        <li>Democratizó la producción tipográfica con el software de fuentes digitales</li>
+        <li>Abrió el diseño a la ironía, la ambigüedad y la multiplicidad de significados</li>
+      </ul>
+    </div>
+    <div class="legacy-col dark">
+      <h3 class="red">DÓNDE VIVE HOY</h3>
+      <ul>
+        <li>Toda la cultura gráfica de moda independiente y streetwear de los 90 hasta hoy</li>
+        <li>El diseño de identidad de marcas culturales como Supreme, Palace, Off-White</li>
+        <li>La dirección de arte de revistas como i-D, Dazed, 032c, Printed Pages</li>
+        <li>Los títulos y motion graphics de cine y televisión contemporáneos</li>
+        <li>El diseño web post-minimalista que reacciona contra el UX corporativo</li>
+        <li>Los pósters de bandas, festivales de música independiente y cultura club</li>
+        <li>Las portadas de álbumes de artistas como Kanye West (MBDTF), FKA Twigs, Arca</li>
+        <li>El diseño editorial de publicaciones de arte y arquitectura como Apartamento y Pin-Up</li>
+        <li>La estética del "brutalist web design" y el anti-design digital contemporáneo</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pull-quote" style="margin-top: 60px;">
+    El New Wave no murió — se convirtió en el aire que respira cualquier diseñador que se niega a hacer lo obvio.
+    <span class="quote-attr">— Sobre el movimiento</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Diseño Gráfico · New Wave · 1970–1990 · Guía Visual</p>
+  <div class="footer-mark">NW/DG</div>
+  <p>Weingart · Greiman · Brody · Carson · Licko</p>
+</footer>
+
+</body>
+</html>
